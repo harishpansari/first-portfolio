@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TT4QK8H4');</script>
+<!-- End Google Tag Manager -->
 <title>Harish Pansari | Dynamics 365 &amp; Power Platform Developer</title>
 <meta name="description" content="Harish Pansari: Dynamics 365 CE, Power Platform and CRM Developer. C# plugins, JavaScript, Dataverse, Power Apps and Power Automate. Open to D365 roles.">
 <meta name="keywords" content="Harish Pansari, Dynamics 365 Developer, Dynamics 365 CRM Developer, D365 CE Developer, D365 Technical Consultant, Power Platform Developer, Dataverse Developer, CRM Developer, Power Apps Developer, Power Automate, C# Plugins, Model-Driven Apps, Business Process Flows, Microsoft Business Applications, CRM Integration Developer">
@@ -568,6 +575,10 @@ h2{perspective:600px}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TT4QK8H4"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <div id="loader"><div class="ld-panel top"></div><div class="ld-panel bot"></div><div class="ld-center"><div class="ld-logo"><svg viewBox="0 0 130 130"><defs><linearGradient id="ldg" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><text class="ld-text" x="65" y="86" text-anchor="middle">HP</text></svg></div><div class="ld-name">HARISH PANSARI</div><div class="ld-role">Dynamics 365 · Power Platform · CRM</div><div class="ld-bar"><span></span></div><div class="ld-pct">0%</div></div></div>
 <div id="progress"></div>
 <div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -1057,6 +1068,33 @@ function typeHello(){
   const out = el.querySelector('.ht');
   (function t(){ out.textContent = txt.slice(0, ++i); if(i < txt.length) setTimeout(t, 45); })();
 }
+
+// ---- Analytics events (sent to GA4 through Google Tag Manager) ----
+(function(){
+  window.dataLayer = window.dataLayer || [];
+  const push = (event, label, section) => window.dataLayer.push({event, link_label: label || '', section_name: section || ''});
+  const secOf = el => { const s = el.closest('section[id], nav, footer'); return s ? (s.id || s.tagName.toLowerCase()) : 'page'; };
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a, button');
+    if(!a) return;
+    const href = a.getAttribute('href') || '', sec = secOf(a);
+    if(href.startsWith('mailto:'))            push('contact_click', 'email', sec);
+    else if(href.startsWith('tel:'))          push('contact_click', 'phone', sec);
+    else if(href.includes('linkedin.com'))    push('social_click', 'linkedin', sec);
+    else if(href.includes('github.com'))      push('social_click', 'github', sec);
+    else if(/\.pdf($|\?)/i.test(href))        push('resume_download', 'resume_pdf', sec);
+    else if(href.startsWith('#'))             push('nav_click', href.slice(1) || 'home', sec);
+    else if(a.id === 'themeBtn')              setTimeout(() => push('theme_toggle', document.documentElement.dataset.theme, sec), 0);
+  }, true);
+
+  // Which sections people actually scroll to (once per visit)
+  const seen = new Set();
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if(en.isIntersecting && !seen.has(en.target.id)){ seen.add(en.target.id); push('section_view', en.target.id, en.target.id); }
+  }), {rootMargin: '-45% 0px -45% 0px'});
+  document.querySelectorAll('section[id]').forEach(s => io.observe(s));
+})();
 </script>
 </body>
 </html>
